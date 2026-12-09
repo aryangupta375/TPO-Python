@@ -9,7 +9,7 @@ try:
     connection = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="your_password",
+        password="arya",
         database="university_db"
     )
 
