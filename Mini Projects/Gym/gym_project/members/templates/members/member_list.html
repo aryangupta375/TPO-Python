@@ -1,0 +1,35 @@
+{% extends 'members/base.html' %}
+{% block content %}
+
+<h2>All Members</h2>
+<a href="{% url 'add_member' %}" class="btn btn-primary mb-3">Add Member</a>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Membership Type</th>
+        <th>Duration</th>
+        <th>Actions</th>
+    </tr>
+    {% for m in members %}
+    <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.member_name }}</td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.phone }}</td>
+        <td>{{ m.membership_type }}</td>
+        <td>{{ m.membership_duration }}</td>
+        <td>
+            <a href="{% url 'edit_member' m.id %}" class="btn btn-sm btn-warning">Edit</a>
+            <a href="{% url 'delete_member' m.id %}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No members found.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

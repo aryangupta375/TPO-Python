@@ -1,0 +1,13 @@
+{% extends 'members/base.html' %}
+{% block content %}
+
+<h2>Edit Member - {{ member.member_name }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Update Member</button>
+    <a href="{% url 'member_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}
