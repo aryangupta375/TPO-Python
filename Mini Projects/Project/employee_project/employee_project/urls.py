@@ -23,11 +23,11 @@ urlpatterns = [
         admin.site.urls
     ),
     path(
-        'employees/',
-        include('employees.urls')
+        'employee/',
+        include('employee.urls')
     ),
     path(
         'api/',
-        include('employees.api_urls')
+        include('employee.api_urls')
     ),
 ]
