@@ -1,0 +1,39 @@
+{% extends 'menu/base.html' %}
+
+{% block content %}
+<h2 class="mb-3">Order #{{ order.id }} Details</h2>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Customer Name</th>
+        <td>{{ order.customer_name }}</td>
+    </tr>
+    <tr>
+        <th>Item Name</th>
+        <td>{{ order.menu_item.name }}</td>
+    </tr>
+    <tr>
+        <th>Price per Item (₹)</th>
+        <td>{{ order.menu_item.price }}</td>
+    </tr>
+    <tr>
+        <th>Quantity</th>
+        <td>{{ order.quantity }}</td>
+    </tr>
+    <tr>
+        <th>Total Amount (₹)</th>
+        <td>{{ order.total_price }}</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>{{ order.status }}</td>
+    </tr>
+    <tr>
+        <th>Ordered On</th>
+        <td>{{ order.created_at }}</td>
+    </tr>
+</table>
+
+<a href="{% url 'update_order' order.id %}" class="btn btn-warning">Update Status</a>
+<a href="{% url 'order_list' %}" class="btn btn-secondary">Back</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'menu/base.html' %}
+
+{% block content %}
+<h2 class="mb-3">Delete Menu Item</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete <strong>{{ item.name }}</strong>?
+    Orders placed for this item will also be deleted.
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'menu_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

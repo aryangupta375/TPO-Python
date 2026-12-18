@@ -1,0 +1,18 @@
+{% extends 'menu/base.html' %}
+
+{% block content %}
+<h2 class="mb-3">Add Menu Item</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="mb-3">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'menu_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
